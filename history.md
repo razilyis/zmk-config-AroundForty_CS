@@ -1,5 +1,20 @@
 # 開発履歴
 
+## 2026-12-19
+### 実施内容: 左トラックボール（スクロール専用）の同方向暴走対策（AAAと同じ対策）
+- **目的**: 左トラックボールが触っていないのに同じ方向へスクロールし続ける症状を抑える。AroundFortyAAA の 9d39ea9 と同じ内容。
+- `west.yml`の`zmk-pmw3610-driver`をブランチ参照から`0e4e0f7`（2026-11-27、暴走対策入り）のSHA固定へ変更。12/13の`ce2cc35`は閾値以下の動きをためて後で出すため、同方向ドリフトを通してしまうので採用しない。
+- 左PMW3610の`motion-threshold`を`0`→`2`へ上げ、X/Yとも2以下のサンプルを捨てて静止中の微小ドリフトを止める。
+- 左PMW3610に`max-motion-delta = 48`、`max-report-delta = 64`を設定（既定は512/2047）。
+- 左PMW3610の`force-awake`を削除（ノイズ低減と電池消費削減）。
+- `low-speed-stabilizer`（閾値1、30ms）は従来どおり。
+- 調査用に、USBログ付きの左ファーム`around_forty_db_left_debug`をビルドに追加。
+- **影響範囲**:
+  - board: `xiao_ble//zmk`
+  - shield: `around_forty_db_left`（Peripheralの左PMW3610）
+  - ドライバ固定により右も`0e4e0f7`になる（これまでブランチ先頭を取り込んでいたため、`ce2cc35`の微小移動保持は右にも入らない）。
+  - Central側の`trackball_listener_L`変換、レイヤー、キー配置、BLE設定は変更なし。
+
 ## 2026-08-18
 ### 実施内容: `zmk-v0.4_inertial-scroll` ブランチの作成 (ZMK v0.4 / Zephyr 4.1 & PMW3610 Inertial Scroll)
 - **目的**: AroundForty-DB にて ZMK v0.4 (Zephyr 4.1) および `razilyis/zmk-pmw3610-driver` (`Dev-v0.4_inertial-scroll`) への対応を実施。

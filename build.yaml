@@ -9,3 +9,8 @@ include:
   - board: xiao_ble//zmk
     shield: settings_reset
     artifact-name: settings_reset
+  # 左トラックボール調査用: USBログ付き（PCにUSB接続してシリアルでログを見る）
+  - board: xiao_ble//zmk
+    shield: around_forty_db_left rgbled_adapter
+    snippet: zmk-usb-logging
+    artifact-name: around_forty_db_left_debug

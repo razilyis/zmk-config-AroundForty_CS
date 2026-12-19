@@ -58,10 +58,14 @@
         y-input-code = <INPUT_REL_Y>;
         scroll-direction-toggle;
         vertical-scroll-uses-x-axis;
-        motion-threshold = <0>;
+        /* スクロール専用: |x|,|y| がともに2以下のサンプルは捨てる（静止中のドリフト対策） */
+        motion-threshold = <2>;
         low-speed-stabilizer;
         low-speed-stabilizer-threshold = <1>;
         low-speed-stabilizer-timeout-ms = <30>;
-        force-awake;
+        /* CPI 200 では速いフリックでも1サンプル20前後。これを超える値は異常値として捨てる */
+        max-motion-delta = <48>;
+        max-report-delta = <64>;
+        /* force-awake は静止中のノイズを拾いやすく電池も減るため外す */
     };
 };
